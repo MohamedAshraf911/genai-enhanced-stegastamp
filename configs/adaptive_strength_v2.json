@@ -1,0 +1,45 @@
+{
+  "method": "JPEG-aware adaptive residual strength with baseline fallback",
+  "developed_on": "validation",
+  "candidate_strengths": [
+    0.65,
+    0.75,
+    0.85
+  ],
+  "fallback_strength": 1.0,
+  "clean_max_packet_errors": 0,
+  "jpeg_max_packet_errors": 2,
+  "verification_jpeg_qualities": [
+    50,
+    70,
+    90
+  ],
+  "evaluation_jpeg_qualities": [
+    90,
+    80,
+    70,
+    60,
+    50,
+    40
+  ],
+  "unseen_jpeg_qualities": [
+    80,
+    60,
+    40
+  ],
+  "messages": [
+    "Hello",
+    "Stega42",
+    "Image12"
+  ],
+  "model_sha256": {
+    "saved_model.pb": "42c4be663021a1d98f82eed425ac6643aa149d57e8bb5a60be2247e19937f095",
+    "source_provenance.json": "990a491698242908fdd5cdf175c94f0671969df1fd55f1d55877ab6ee235f5dc",
+    "variables/variables.data-00000-of-00001": "1ca5cd940906f57454fcf3d05d4f81edd87066903f7ced2ba57399614bca3bf0",
+    "variables/variables.index": "8c038f8fa37dba430c59dd91a654f2aedffff27acf0efed657d2d15f46d5149c"
+  },
+  "split_manifest_sha256": "29907a4a43365e0d55ae41647ce9eeae33fbda0c4232375b5a6f38ddc15d6403",
+  "development_validation_run_sha256": "95bb026e563b08baa545beae4e37b8a534107f56dba1d0882e3767f10600297b",
+  "rule": "For each image/message, choose the first weaker candidate with exact clean packet bits and no more than two packet-bit errors plus correct BCH message after each verification JPEG quality. If none passes, use strength 1.0 unchanged.",
+  "limits": "Encoding uses anticipated JPEG distortions. Recovery at these same settings is an encode-time verified property, not independent evidence of attack generalization. Evaluate other JPEG qualities and regeneration separately. No training or new learned weights."
+}
