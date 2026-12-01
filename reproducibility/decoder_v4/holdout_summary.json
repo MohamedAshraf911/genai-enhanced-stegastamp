@@ -1,0 +1,116 @@
+{
+  "original": {
+    "clean": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9984375000000001,
+      "packet_bit_errors": 9
+    },
+    "jpeg70": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9975694444444445,
+      "packet_bit_errors": 14
+    },
+    "q1": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.990625,
+      "packet_bit_errors": 54
+    },
+    "resize_only": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9980902777777778,
+      "packet_bit_errors": 11
+    },
+    "q3": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9958333333333335,
+      "packet_bit_errors": 24
+    },
+    "q5": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9970486111111112,
+      "packet_bit_errors": 17
+    }
+  },
+  "clean_control": {
+    "clean": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9991319444444444,
+      "packet_bit_errors": 5
+    },
+    "jpeg70": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9984375000000001,
+      "packet_bit_errors": 9
+    },
+    "q1": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9958333333333335,
+      "packet_bit_errors": 24
+    },
+    "resize_only": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9989583333333333,
+      "packet_bit_errors": 6
+    },
+    "q3": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9979166666666668,
+      "packet_bit_errors": 12
+    },
+    "q5": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9991319444444444,
+      "packet_bit_errors": 5
+    }
+  },
+  "attack_adapted": {
+    "clean": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9991319444444444,
+      "packet_bit_errors": 5
+    },
+    "jpeg70": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9989583333333333,
+      "packet_bit_errors": 6
+    },
+    "q1": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9965277777777779,
+      "packet_bit_errors": 20
+    },
+    "resize_only": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9989583333333333,
+      "packet_bit_errors": 6
+    },
+    "q3": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9984375,
+      "packet_bit_errors": 9
+    },
+    "q5": {
+      "count": 60,
+      "message_success": 60,
+      "packet_bit_accuracy": 0.9993055555555554,
+      "packet_bit_errors": 4
+    }
+  }
+}

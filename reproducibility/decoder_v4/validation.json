@@ -1,0 +1,87 @@
+[
+  {
+    "step": 0,
+    "summary": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.998263888888889,
+        "packet_bit_errors": 10
+      },
+      "q1": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9932291666666667,
+        "packet_bit_errors": 39
+      }
+    }
+  },
+  {
+    "step": 100,
+    "summary": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 6
+      },
+      "q1": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9958333333333333,
+        "packet_bit_errors": 24
+      }
+    }
+  },
+  {
+    "step": 200,
+    "summary": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 6
+      },
+      "q1": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9961805555555555,
+        "packet_bit_errors": 22
+      }
+    }
+  },
+  {
+    "step": 300,
+    "summary": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9991319444444445,
+        "packet_bit_errors": 5
+      },
+      "q1": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9970486111111113,
+        "packet_bit_errors": 17
+      }
+    }
+  },
+  {
+    "step": 400,
+    "summary": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9989583333333335,
+        "packet_bit_errors": 6
+      },
+      "q1": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9960069444444444,
+        "packet_bit_errors": 23
+      }
+    }
+  }
+]

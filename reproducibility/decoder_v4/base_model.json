@@ -1,0 +1,28 @@
+{
+  "source": "https://github.com/ytfrdfiw/StegaStamp/tree/master/saved_models",
+  "status": "Community mirror; training provenance not independently established.",
+  "parts": [
+    {
+      "name": "stegastamp_pretrained.zip.001",
+      "size": 100000000,
+      "git_blob_sha1": "1796042cf72060031f73f31d1c69dd338fc0101f"
+    },
+    {
+      "name": "stegastamp_pretrained.zip.002",
+      "size": 100000000,
+      "git_blob_sha1": "11dbc4a3cbf353e151ee430c8b02809f8f0f26de"
+    },
+    {
+      "name": "stegastamp_pretrained.zip.003",
+      "size": 17264075,
+      "git_blob_sha1": "7c8984d83b46c09bb63e922b0214f53d6cd033b8"
+    }
+  ],
+  "archive_sha256": "cd4aeb5dcd7c97be8d0907143d7e5103ea9f3b9e509490f0cf20f67bf6d8bcde",
+  "model_file_sha256": {
+    "saved_model.pb": "42c4be663021a1d98f82eed425ac6643aa149d57e8bb5a60be2247e19937f095",
+    "source_provenance.json": "990a491698242908fdd5cdf175c94f0671969df1fd55f1d55877ab6ee235f5dc",
+    "variables/variables.data-00000-of-00001": "1ca5cd940906f57454fcf3d05d4f81edd87066903f7ced2ba57399614bca3bf0",
+    "variables/variables.index": "8c038f8fa37dba430c59dd91a654f2aedffff27acf0efed657d2d15f46d5149c"
+  }
+}

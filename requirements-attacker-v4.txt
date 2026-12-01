@@ -1,0 +1,8 @@
+# Install in .venv-attacker, separately from TensorFlow.
+# On Windows use the locally built CompressAI 1.2.8 wheel; see the guide.
+# Install CUDA PyTorch from https://download.pytorch.org/whl/cu121 first.
+torch==2.5.1
+torchvision==0.20.1
+compressai==1.2.8
+numpy==1.26.4
+pillow==11.3.0

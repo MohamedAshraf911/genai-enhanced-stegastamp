@@ -1,0 +1,187 @@
+{
+  "quality": 1,
+  "rule": "Closest training raw packet accuracy to 95%; training covers only",
+  "pilot_results": {
+    "train_q1": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9991319444444444,
+        "packet_bit_errors": 5
+      },
+      "jpeg70": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 6
+      },
+      "q1": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9925347222222222,
+        "packet_bit_errors": 43
+      },
+      "resize_only": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9993055555555556,
+        "packet_bit_errors": 4
+      },
+      "attack_quality_vs_watermarked": {
+        "psnr_db": 25.811236663490444,
+        "ssim": 0.7211048701460004
+      }
+    },
+    "train_q3": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9991319444444444,
+        "packet_bit_errors": 5
+      },
+      "jpeg70": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 6
+      },
+      "q3": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9987847222222223,
+        "packet_bit_errors": 7
+      },
+      "resize_only": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9993055555555556,
+        "packet_bit_errors": 4
+      },
+      "attack_quality_vs_watermarked": {
+        "psnr_db": 28.1918854536042,
+        "ssim": 0.8144114852047132
+      }
+    },
+    "train_q5": {
+      "clean": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9991319444444444,
+        "packet_bit_errors": 5
+      },
+      "jpeg70": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 6
+      },
+      "q5": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9987847222222221,
+        "packet_bit_errors": 7
+      },
+      "resize_only": {
+        "count": 60,
+        "message_success": 60,
+        "packet_bit_accuracy": 0.9993055555555556,
+        "packet_bit_errors": 4
+      },
+      "attack_quality_vs_watermarked": {
+        "psnr_db": 31.00948654944691,
+        "ssim": 0.8941968503942931
+      }
+    },
+    "validation_q1": {
+      "clean": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9993055555555556,
+        "packet_bit_errors": 2
+      },
+      "jpeg70": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 3
+      },
+      "q1": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9954861111111111,
+        "packet_bit_errors": 13
+      },
+      "resize_only": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 1.0,
+        "packet_bit_errors": 0
+      },
+      "attack_quality_vs_watermarked": {
+        "psnr_db": 25.346286702075638,
+        "ssim": 0.7272094380521594
+      }
+    },
+    "validation_q3": {
+      "clean": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9993055555555556,
+        "packet_bit_errors": 2
+      },
+      "jpeg70": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 3
+      },
+      "q3": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 3
+      },
+      "resize_only": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 1.0,
+        "packet_bit_errors": 0
+      },
+      "attack_quality_vs_watermarked": {
+        "psnr_db": 27.755691956094232,
+        "ssim": 0.8184620727165224
+      }
+    },
+    "validation_q5": {
+      "clean": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9993055555555556,
+        "packet_bit_errors": 2
+      },
+      "jpeg70": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 0.9989583333333333,
+        "packet_bit_errors": 3
+      },
+      "q5": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 1.0,
+        "packet_bit_errors": 0
+      },
+      "resize_only": {
+        "count": 30,
+        "message_success": 30,
+        "packet_bit_accuracy": 1.0,
+        "packet_bit_errors": 0
+      },
+      "attack_quality_vs_watermarked": {
+        "psnr_db": 30.42488816155767,
+        "ssim": 0.890781338847535
+      }
+    }
+  },
+  "diffusion_tested": false
+}
