@@ -1,0 +1,247 @@
+﻿\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!50!black, citecolor=blue!50!black, urlcolor=blue!50!black}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{siunitx}
+
+\graphicspath{{figures/}{./}}
+
+\title{\LARGE Progress Report \\[4pt]
+\large Robust Invisible Watermarking Against Generative-AI Removal Attacks}
+\author{
+  Mohamed Ashraf Osman Abbas \and
+  Abdelrhman Abdelaziz Abdelrhman Abdelaziz Fayed \and
+  Zeyad Mohamed Abdelhamid Ahmed
+}
+\date{Milestone 2 --- December 2, 2026 \\{} CSE 681 --- Digital Image Processing \& Video Processing}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reproduced a StegaStamp-style invisible image-watermarking pipeline and implemented
+WatermarkAttacker-based VAE and diffusion regeneration attacks. The extension, decoder
+v4, keeps the original encoder fixed and adapts the decoder and alignment component using
+clean and VAE-recompressed image pairs. On 60 held-out image-message pairs, v4 improved
+raw packet-bit accuracy from 79.62\% to 82.93\% under diffusion regeneration at noise step
+60, and exact-message recovery rose from 3.33\% to 8.33\%. These preliminary results show
+a measurable increase in decoding margin, while also confirming that stronger diffusion
+regeneration still removes enough watermark information to defeat exact BCH recovery in
+most cases.
+\end{abstract}
+
+\section{Recap}
+\label{sec:recap}
+
+The project studies whether a short secret embedded invisibly in an image by a
+StegaStamp-style encoder remains recoverable after ordinary processing and generative
+reconstruction. The baseline is the pretrained StegaStamp encoder/decoder from
+\citet{tancik2020stegastamp}. We use 20 held-out COCO val2017 cover images, three distinct
+seven-character messages per cover, and embedding strength 1.0, producing 60 paired
+cases. Both decoders receive exactly the same clean and attacked image for every case.
+The attack methodology follows the regeneration framework of
+\citet{zhao2024watermarks}. The initial plan covered clean images, JPEG compression, VAE
+regeneration, and a small diffusion pilot; all four are now implemented and executable.
+
+\section{Implementation Status}
+\label{sec:status}
+
+The implementation is a complete inference-and-evaluation pipeline:
+
+\begin{enumerate}[leftmargin=*]
+  \item A fixed original encoder embeds a 56-bit payload with BCH parity, producing a
+        96-bit packet plus four padding bits.
+  \item The original decoder or attack-adapted v4 decoder predicts the 100 output bits.
+  \item JPEG-70, learned VAE recompression, and Stable Diffusion regeneration attacks
+        operate on the saved 400-by-400 watermarked PNG.
+  \item The evaluator computes raw packet-bit accuracy before BCH correction, exact
+        payload recovery after BCH, PSNR, SSIM, and cover-clustered bootstrap
+        confidence intervals.
+\end{enumerate}
+
+The original encoder remains unchanged in the comparative experiments. This is important:
+the experiment measures the effect of decoder adaptation rather than a mixture of new
+embedding and decoding behavior. The main implementation deviation from Milestone 1 is
+that the first improved model changes the \emph{decoder} rather than optimizing the
+encoder's embedding strength. Decoder-only adaptation was selected because the repository
+could establish a controlled, paired experiment while keeping every attack input fixed.
+
+\subsection{Baseline Reproduction}
+\label{sec:baseline}
+
+The baseline is a working export of the community StegaStamp SavedModel. Its archive parts
+and extracted files are checksum-verified, although the mirror does not independently
+establish the original model's training-data provenance. The model encodes and decodes a
+``Hello'' smoke test successfully.
+
+On the 60 held-out cases, baseline exact-message recovery was 60/60 for clean images,
+60/60 after JPEG-70, and 59/60 after VAE quality 1. Baseline raw packet accuracy was
+99.878\%, 99.844\%, and 99.167\%, respectively. These results confirm that the published
+model and BCH decoder are operational and that the baseline is not trivially destroyed by
+ordinary compression.
+
+\subsection{Improved Method}
+\label{sec:method}
+
+Decoder v4 starts from the same model and changes only the decoder and alignment
+parameters. It was trained for 400 updates using paired clean and VAE-recompressed
+examples. Each update contained one clean and one attacked version of the same expected
+message; binary cross-entropy was averaged across their 100 decoded bits. Adam used a
+learning rate of $10^{-5}$ and gradient-norm clipping at 1.0. All 32 encoder parameter
+tensors were checked bit-for-bit before and after training.
+
+The training set contained 80 COCO covers, the validation set 20, and 20 covers were
+withheld. There were three messages per cover. Checkpoints were validated every 100
+updates, and update 300 was selected because it retained complete clean recovery and
+performed best on VAE quality 1. The selected export runs end-to-end and, like the
+baseline, decodes clean ``Hello'' exactly.
+
+The attack pipeline uses the pinned WatermarkAttacker commit \texttt{2637dd2}. VAE
+regeneration uses the
+\texttt{bmshj2018-factorized} model at quality 1. Diffusion regeneration uses the pinned
+\texttt{DiffWMAttacker} flow with Stable Diffusion 1.5, seed 1024, an empty prompt,
+classifier-free guidance 7.5, and noise steps 30, 60, and 100. The attacker was executed
+on CPU; the full 60-case diffusion run at step 60 required about 51.7 minutes.
+
+\section{Preliminary Results}
+\label{sec:results}
+
+Table~\ref{tab:prelim} reports paired results from the new attacker benchmark. A row with
+60 cases represents 20 covers and three messages per cover. Diffusion steps 30 and 100
+are smaller endpoint pilots with three covers and nine cases, so their intervals are
+necessarily wider. Raw packet accuracy excludes the four fixed padding bits. Exact-message
+success is measured only after BCH error correction.
+
+\begin{table}[ht]
+\centering
+\caption{Preliminary attacker comparison with point estimates. Cover-clustered
+95\% bootstrap intervals are shown in Figure~\ref{fig:accuracy}. Diffusion $t=30$ and
+$t=100$ use nine cases; all other rows use 60.}
+\label{tab:prelim}
+\small
+\begin{tabular}{@{}llS[table-format=3.3]cS[table-format=2.2]S[table-format=1.3]@{}}
+\toprule
+\textbf{Condition} & \textbf{Decoder} & {\textbf{Packet acc. (\%)}} &
+\textbf{Exact messages} & {\textbf{PSNR (dB)}} & {\textbf{SSIM}} \\
+\midrule
+Clean & Original & 99.878 & 60/60 & {--} & 1.000 \\
+      & v4       & 99.948 & 60/60 & {--} & 1.000 \\
+JPEG-70 & Original & 99.844 & 60/60 & 30.81 & 0.917 \\
+        & v4       & 99.965 & 60/60 & 30.81 & 0.917 \\
+VAE Q1 & Original & 99.167 & 59/60 & 24.06 & 0.689 \\
+       & v4       & 99.601 & 60/60 & 24.06 & 0.689 \\
+Diffusion $t=30$ & Original & 85.185 & 2/9  & 19.44 & 0.560 \\
+                 & v4       & 87.500 & 0/9  & 19.44 & 0.560 \\
+Diffusion $t=60$ & Original & 79.618 & 2/60 & 19.55 & 0.520 \\
+                 & v4       & 82.934 & 5/60 & 19.55 & 0.520 \\
+Diffusion $t=100$ & Original & 73.727 & 0/9 & 18.23 & 0.490 \\
+                  & v4       & 78.009 & 0/9 & 18.23 & 0.490 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired improvement in raw packet accuracy was +0.434 percentage points for VAE Q1
+(95\% interval +0.156 to +0.781), +3.316 points for diffusion $t=60$ (+2.552 to +4.062),
+and +4.282 points in the small diffusion $t=100$ pilot (+2.083 to +7.639). Thus v4
+consistently increases decoding margin as the regeneration attack becomes stronger.
+However, a higher raw accuracy does not always imply more BCH-corrected messages on a small
+sample: at diffusion $t=30$, v4 gained 2.315 percentage points in raw accuracy but recovered
+no complete messages, while the baseline recovered two. The BCH correction threshold is
+discrete, so this endpoint result is treated as preliminary rather than as evidence of a
+global regression.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\linewidth]{packet_accuracy.png}
+\caption{Raw packet-bit accuracy with cover-clustered 95\% bootstrap intervals.
+The v4 gain is small for ordinary compression and larger under diffusion, although
+attack strength also causes a steep absolute loss of recoverable information.}
+\label{fig:accuracy}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{attack_examples.png}
+\caption{Qualitative examples from the same watermarked cover and message. VAE
+recompression Q1 is the strongest VAE condition used in this experiment. Diffusion
+regeneration changes increasingly more visual content as the noise step increases.}
+\label{fig:examples}
+\end{figure}
+
+\section{Challenges \& Deviations from the M1 Plan}
+\label{sec:challenges}
+
+The principal challenge was the generative attack. Stable Diffusion 2.1, used in the
+upstream demo, requires model access that was unavailable on the evaluation machine.
+The implemented diffusion attack therefore uses the public Stable Diffusion 1.5 model
+while preserving the upstream VAE-latent noising, denoising schedule, seed, guidance
+setting, and custom \texttt{ReSDPipeline}. This is a valid regeneration experiment, but
+results from the two model versions should not be assumed identical.
+
+Diffusion is also much slower than VAE recompression on CPU. The full 60-case $t=60$
+evaluation completed, but $t=30$ and $t=100$ were limited to nine matched cases. The
+project has therefore not yet established a full 60-case robustness curve at every
+noise level. In addition, the baseline mirror's original training provenance is not
+independently known. Finally, v4 was attack-adapted using VAE recompression, not diffusion
+examples, which explains why the largest raw-accuracy gain still remains insufficient
+for reliable exact recovery under strong diffusion.
+
+\section{Updated Work Breakdown \& MVP Status}
+\label{sec:workbreakdown}
+
+The Milestone 1 MVP has been reached: the baseline runs, one controlled decoder
+improvement runs end-to-end, and clean, JPEG, VAE, and diffusion conditions have been
+measured with the same inputs. The team can produce a quantitative robustness table and
+qualitative attack examples. The VAE contribution is demonstrated on 60 cases; diffusion
+at $t=60$ is also evaluated on 60 cases, while the two endpoint strengths remain pilots.
+
+\begin{table}[ht]
+\centering
+\caption{Updated milestone task allocation.}
+\label{tab:tasks}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.26\linewidth}p{0.27\linewidth}p{0.26\linewidth}@{}}
+\toprule
+\textbf{Milestone} & \textbf{Student A: Data \& Baseline} &
+\textbf{Student B: Model/Algorithm} & \textbf{Student C: Evaluation} \\
+\midrule
+M2 (Wk 6) -- completed &
+Checksummed COCO holdout; original encoder/decoder inference; clean and JPEG baseline &
+Attack-adapted v4 decoder; fixed-encoder verification; checkpoint 300 export &
+VAE and diffusion pipelines; paired scoring; PSNR/SSIM; bootstrap intervals; report and demo artifacts \\
+M3 (Wk 9) -- planned &
+Finalize dataset and baseline provenance tables; package representative covers &
+Ablate embedding strength and/or diffusion-oriented decoder training &
+Expand endpoint attack sizes; unified final plots; statistical summary; live demo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Next Steps}
+\label{sec:next}
+
+\begin{enumerate}[leftmargin=*]
+  \item Run diffusion $t=30$ and $t=100$ on the complete 20-cover, 60-case set, preferably
+        with a CUDA worker to remove the CPU bottleneck.
+  \item Evaluate at least one additional embedding-strength setting, as defined in the
+        Milestone 1 stretch goal, while reporting PSNR and SSIM alongside recovery.
+  \item Test whether adding diffusion-regenerated images to decoder adaptation improves
+        exact-message recovery without degrading clean or JPEG performance.
+  \item Compare cover-level paired confidence intervals for each model and strength.
+  \item Package the benchmark manifest, compact results, scripts, selected examples, and
+        locked environments for the final report and live demonstration.
+\end{enumerate}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
