@@ -4,6 +4,10 @@ __pycache__/
 .venv/
 venv/
 .env
+.cache/
+.venv-attacker/
+experiments/
+saved_models/
 
 # Training outputs
 checkpoints/

@@ -1,0 +1,6 @@
+diffusers==0.25.1
+transformers==4.36.2
+accelerate==0.25.0
+huggingface-hub==0.24.7
+safetensors==0.8.0
+pip-system-certs==5.3

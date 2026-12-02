@@ -1,4 +1,4 @@
-# NewStegaStamp
+﻿# NewStegaStamp
 
 This project carries the original StegaStamp encoder/decoder and training
 workflow into a modern TensorFlow 2 compatibility environment. The original
@@ -73,6 +73,70 @@ Provide a trained/exported SavedModel and an input image:
 The secret is padded and BCH encoded by the scripts and must be at most seven
 UTF-8 characters. Encoding writes both the watermarked image and residual into
 the output directory.
+
+## Run the learned-compression attacker
+
+The separate `.venv-attacker` environment runs the checksummed upstream
+WatermarkAttacker `VAEWMAttacker` without importing its unrelated attack
+dependencies. Its setup and pinned packages are documented in
+`DECODER_V4_TRAINING.md`. Cache the attacker source, then run:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\fetch_watermark_attacker.py
+
+.\.venv-attacker\Scripts\python.exe .\scripts\run_watermark_attacker.py `
+  --input .\out\test_im_hidden.png `
+  --output-dir .\out\attacked `
+  --quality 1 `
+  --device auto
+```
+
+This uses the upstream `bmshj2018-factorized` learned-compression/regeneration
+attack. Quality 1 is the strongest of the tested qualities; use qualities 3 and
+5 for weaker attacks. `auto` selects CUDA when available and otherwise uses CPU.
+Both decoders must be evaluated on the same clean and attacked files.
+
+The diffusion-regeneration variant uses the upstream `DiffWMAttacker` and the
+public Stable Diffusion 1.5 pipeline:
+
+```powershell
+.\.venv-attacker\Scripts\python.exe .\scripts\run_diffusion_attacker.py `
+  --input .\out\test_im_hidden.png `
+  --output-dir .\out\diffusion `
+  --noise-step 60 `
+  --device auto
+```
+
+The first run downloads the model from Hugging Face. Larger `--noise-step`
+values add more noise and make watermark removal more likely. CPU execution is
+supported for small pilots; a CUDA GPU is recommended for larger evaluations.
+
+## Reproduce the attacker benchmark
+
+Prepare 20 held-out covers with three messages per cover, then run attacks:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\prepare_attacker_benchmark.py `
+  --output .\experiments\attacker_holdout_60 `
+  --covers 20 --messages-per-cover 3 --seed 4162026
+```
+
+Attack output directories must use the labels expected by
+`report_attacker_benchmark.py` (for example, `diffusion_t60`). Generate the
+paired report and confidence intervals with:
+
+```powershell
+.\.venv\Scripts\python.exe .\scripts\report_attacker_benchmark.py `
+  --experiment .\experiments\attacker_holdout_60 `
+  --output .\results\attacker_report `
+  --attack "vae_q1=experiments\attacker_holdout_60\attacks\vae_q1" `
+  --attack "diffusion_t60=experiments\attacker_holdout_60\attacks\diffusion_t60"
+```
+
+The report includes raw packet accuracy, BCH message recovery, PSNR/SSIM,
+cover-clustered bootstrap intervals, paired v4-minus-original gains, CSV/JSON
+results, and a comparison plot. The completed attacker evaluation artifact is stored under
+`reproducibility\attacker_evaluation`.
 
 ## Notes
 

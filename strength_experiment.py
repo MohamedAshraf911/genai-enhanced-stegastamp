@@ -1,4 +1,4 @@
-"""Reproducible strength/JPEG comparison and external-attack evaluation."""
+﻿"""Reproducible strength/JPEG comparison and external-attack evaluation."""
 
 import argparse
 import csv
@@ -282,7 +282,7 @@ def main():
     run.add_argument('--messages', nargs='+', default=['Hello', 'Stega42', 'Image12'])
     run.add_argument('--jpeg-qualities', nargs='+', type=int, default=[90, 70, 50])
     run.add_argument('--limit', type=int, help='Use only the first N images of this split for a pilot')
-    attack = commands.add_parser('evaluate-attacks', help='Score Student C\'s saved regeneration outputs')
+    attack = commands.add_parser('evaluate-attacks', help='Score saved regeneration outputs')
     attack.add_argument('--run', required=True)
     attack.add_argument('--attacked-dir', required=True)
     attack.add_argument('--label', required=True, help='For example diffusion_step60')
