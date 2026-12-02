@@ -1,0 +1,376 @@
+﻿{
+  "experiment": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\experiments\\attacker_holdout_60",
+  "conditions": [
+    "clean",
+    "jpeg70",
+    "vae_q1",
+    "diffusion_t30",
+    "diffusion_t60",
+    "diffusion_t100"
+  ],
+  "models": {
+    "Original": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\saved_models\\community_ytfrdfiw",
+    "Improved v4": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\models\\decoder_v4_attack_adapted"
+  },
+  "bootstrap": {
+    "method": "cover-clustered percentile",
+    "repetitions": 5000,
+    "seed": 2026
+  },
+  "summary": {
+    "Original": {
+      "clean": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.9987847222222223,
+          "ci95_low": 0.9977430555555556,
+          "ci95_high": 0.9996527777777778,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 5753,
+        "total_bits": 5760,
+        "mean_psnr_db": null,
+        "mean_ssim": 1.0
+      },
+      "jpeg70": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.9984375,
+          "ci95_low": 0.996875,
+          "ci95_high": 0.9996527777777777,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 5751,
+        "total_bits": 5760,
+        "mean_psnr_db": 30.81461188638479,
+        "mean_ssim": 0.9167209682911704
+      },
+      "vae_q1": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.9916666666666666,
+          "ci95_low": 0.9869791666666667,
+          "ci95_high": 0.9953125000000002,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.9833333333333333,
+          "ci95_low": 0.95,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 5712,
+        "total_bits": 5760,
+        "mean_psnr_db": 24.06230699462436,
+        "mean_ssim": 0.6888429645424995
+      },
+      "diffusion_t30": {
+        "count": 9,
+        "packet_bit_accuracy": {
+          "estimate": 0.8518518518518519,
+          "ci95_low": 0.7951388888888888,
+          "ci95_high": 0.9131944444444444,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.2222222222222222,
+          "ci95_low": 0.0,
+          "ci95_high": 0.6666666666666666,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 736,
+        "total_bits": 864,
+        "mean_psnr_db": 19.44260167685799,
+        "mean_ssim": 0.5604969771849285
+      },
+      "diffusion_t60": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.7961805555555556,
+          "ci95_low": 0.7581597222222223,
+          "ci95_high": 0.83125,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.03333333333333333,
+          "ci95_low": 0.0,
+          "ci95_high": 0.08333333333333333,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 4586,
+        "total_bits": 5760,
+        "mean_psnr_db": 19.548109710430975,
+        "mean_ssim": 0.5196529255262695
+      },
+      "diffusion_t100": {
+        "count": 9,
+        "packet_bit_accuracy": {
+          "estimate": 0.7372685185185186,
+          "ci95_low": 0.7013888888888888,
+          "ci95_high": 0.8055555555555556,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 637,
+        "total_bits": 864,
+        "mean_psnr_db": 18.232673945017172,
+        "mean_ssim": 0.4903408110742167
+      }
+    },
+    "Improved v4": {
+      "clean": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.9994791666666667,
+          "ci95_low": 0.9989583333333333,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 5757,
+        "total_bits": 5760,
+        "mean_psnr_db": null,
+        "mean_ssim": 1.0
+      },
+      "jpeg70": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.9996527777777777,
+          "ci95_low": 0.9991319444444445,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 5758,
+        "total_bits": 5760,
+        "mean_psnr_db": 30.81461188638479,
+        "mean_ssim": 0.9167209682911704
+      },
+      "vae_q1": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.9960069444444445,
+          "ci95_low": 0.99375,
+          "ci95_high": 0.9980902777777777,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 1.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 5737,
+        "total_bits": 5760,
+        "mean_psnr_db": 24.06230699462436,
+        "mean_ssim": 0.6888429645424995
+      },
+      "diffusion_t30": {
+        "count": 9,
+        "packet_bit_accuracy": {
+          "estimate": 0.875,
+          "ci95_low": 0.8055555555555556,
+          "ci95_high": 0.9305555555555556,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 756,
+        "total_bits": 864,
+        "mean_psnr_db": 19.44260167685799,
+        "mean_ssim": 0.5604969771849285
+      },
+      "diffusion_t60": {
+        "count": 60,
+        "packet_bit_accuracy": {
+          "estimate": 0.8293402777777777,
+          "ci95_low": 0.7940972222222221,
+          "ci95_high": 0.8618098958333332,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.08333333333333333,
+          "ci95_low": 0.0,
+          "ci95_high": 0.2,
+          "clusters": 20,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 4777,
+        "total_bits": 5760,
+        "mean_psnr_db": 19.548109710430975,
+        "mean_ssim": 0.5196529255262695
+      },
+      "diffusion_t100": {
+        "count": 9,
+        "packet_bit_accuracy": {
+          "estimate": 0.7800925925925926,
+          "ci95_low": 0.7326388888888888,
+          "ci95_high": 0.8263888888888888,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "message_recovery": {
+          "estimate": 0.0,
+          "ci95_low": 0.0,
+          "ci95_high": 0.0,
+          "clusters": 3,
+          "bootstrap_repetitions": 5000
+        },
+        "correct_bits": 674,
+        "total_bits": 864,
+        "mean_psnr_db": 18.232673945017172,
+        "mean_ssim": 0.4903408110742167
+      }
+    }
+  },
+  "paired_gain_v4_minus_original": {
+    "clean": {
+      "packet_bit_accuracy_gain": {
+        "estimate": 0.000694444444444442,
+        "ci95_low": -0.0001736111111111105,
+        "ci95_high": 0.001736111111111105,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      },
+      "message_recovery_gain": {
+        "estimate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      }
+    },
+    "jpeg70": {
+      "packet_bit_accuracy_gain": {
+        "estimate": 0.0012152777777777754,
+        "ci95_low": 0.0001736111111111105,
+        "ci95_high": 0.0027777777777777735,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      },
+      "message_recovery_gain": {
+        "estimate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      }
+    },
+    "vae_q1": {
+      "packet_bit_accuracy_gain": {
+        "estimate": 0.004340277777777775,
+        "ci95_low": 0.0015624999999999964,
+        "ci95_high": 0.007812499999999998,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      },
+      "message_recovery_gain": {
+        "estimate": 0.016666666666666666,
+        "ci95_low": 0.0,
+        "ci95_high": 0.05,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      }
+    },
+    "diffusion_t30": {
+      "packet_bit_accuracy_gain": {
+        "estimate": 0.023148148148148154,
+        "ci95_low": 0.010416666666666666,
+        "ci95_high": 0.041666666666666664,
+        "clusters": 3,
+        "bootstrap_repetitions": 5000
+      },
+      "message_recovery_gain": {
+        "estimate": -0.2222222222222222,
+        "ci95_low": -0.6666666666666666,
+        "ci95_high": 0.0,
+        "clusters": 3,
+        "bootstrap_repetitions": 5000
+      }
+    },
+    "diffusion_t60": {
+      "packet_bit_accuracy_gain": {
+        "estimate": 0.03315972222222222,
+        "ci95_low": 0.025520833333333326,
+        "ci95_high": 0.040624999999999994,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      },
+      "message_recovery_gain": {
+        "estimate": 0.05,
+        "ci95_low": 0.0,
+        "ci95_high": 0.13333333333333333,
+        "clusters": 20,
+        "bootstrap_repetitions": 5000
+      }
+    },
+    "diffusion_t100": {
+      "packet_bit_accuracy_gain": {
+        "estimate": 0.04282407407407407,
+        "ci95_low": 0.020833333333333332,
+        "ci95_high": 0.07638888888888888,
+        "clusters": 3,
+        "bootstrap_repetitions": 5000
+      },
+      "message_recovery_gain": {
+        "estimate": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "clusters": 3,
+        "bootstrap_repetitions": 5000
+      }
+    }
+  }
+}
