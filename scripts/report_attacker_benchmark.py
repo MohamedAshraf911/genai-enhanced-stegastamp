@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from decoder_attack_data import decoder_pixels
-from experiment_utils import quality_metrics, recovery_metrics, sha256_file
+from experiment_utils import load_cover, quality_metrics, quantize, recovery_metrics, sha256_file
 from model_io import WatermarkModel
 from strength_experiment import empty_destination, write_json
 
@@ -61,6 +61,7 @@ def main():
         'Improved v4': ROOT / 'models/decoder_v4_attack_adapted',
     }
     rows = []
+    visibility = []
     for model_name, model_path in models.items():
         with WatermarkModel(model_path) as model:
             for record in benchmark['cases']:
@@ -70,6 +71,9 @@ def main():
                 if sha256_file(clean_path) != record['clean_sha256']:
                     raise ValueError(f"Clean image checksum mismatch: {record['id']}")
                 clean_pixels = decoder_pixels(clean_path)
+                if model_name == 'Original':
+                    original_pixels = quantize(load_cover(experiment / 'covers' / record['cover']))
+                    visibility.append(quality_metrics(original_pixels, clean_pixels))
                 for condition, directory in conditions.items():
                     if condition == 'clean':
                         path = clean_path
@@ -143,13 +147,21 @@ def main():
             'message_recovery_gain': cluster_bootstrap(
                 deltas, 'message_success', args.bootstrap),
         }
+    visibility_summary = {
+        'reference': 'cover preprocessed to 400x400 RGB',
+        'candidate': 'clean fixed-encoder watermarked PNG',
+        'count': len(visibility),
+        'mean_psnr_db': float(np.mean([value['psnr_db'] for value in visibility])),
+        'mean_ssim': float(np.mean([value['ssim'] for value in visibility])),
+    }
     write_json(output / 'summary.json', {
-        'experiment': str(experiment),
+        'experiment': str(experiment.relative_to(ROOT)),
         'conditions': list(conditions),
-        'models': models.__class__ and {name: str(path) for name, path in models.items()},
+        'models': {name: str(path.relative_to(ROOT)) for name, path in models.items()},
         'bootstrap': {'method': 'cover-clustered percentile', 'repetitions': args.bootstrap, 'seed': 2026},
         'summary': summary,
         'paired_gain_v4_minus_original': paired,
+        'watermark_visibility': visibility_summary,
     })
 
     lines = ['# Attacker benchmark', '',
@@ -182,6 +194,11 @@ def main():
             f"[{100*bit['ci95_low']:+.3f}, {100*bit['ci95_high']:+.3f}] | "
             f"{100*message['estimate']:+.1f} pp "
             f"[{100*message['ci95_low']:+.1f}, {100*message['ci95_high']:+.1f}] |")
+    lines += ['', '## Watermark visibility', '',
+              f"Clean watermarked PNG versus the preprocessed cover: "
+              f"{visibility_summary['mean_psnr_db']:.2f} dB PSNR and "
+              f"{visibility_summary['mean_ssim']:.3f} SSIM across "
+              f"{visibility_summary['count']} cases."]
     (output / 'report.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
     import matplotlib

@@ -27,3 +27,7 @@ Confidence intervals are cover-clustered 95% percentile bootstrap intervals.
 | diffusion_t30 | +2.315 pp [+1.042, +4.167] | -22.2 pp [-66.7, +0.0] |
 | diffusion_t60 | +3.316 pp [+2.552, +4.062] | +5.0 pp [+0.0, +13.3] |
 | diffusion_t100 | +4.282 pp [+2.083, +7.639] | +0.0 pp [+0.0, +0.0] |
+
+## Watermark visibility
+
+Clean watermarked PNG versus the preprocessed cover: 27.83 dB PSNR and 0.894 SSIM across 60 cases.

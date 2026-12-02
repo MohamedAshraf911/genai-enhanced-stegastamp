@@ -1,5 +1,5 @@
-﻿{
-  "experiment": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\experiments\\attacker_holdout_60",
+{
+  "experiment": "experiments/attacker_holdout_60",
   "conditions": [
     "clean",
     "jpeg70",
@@ -9,8 +9,8 @@
     "diffusion_t100"
   ],
   "models": {
-    "Original": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\saved_models\\community_ytfrdfiw",
-    "Improved v4": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\models\\decoder_v4_attack_adapted"
+    "Original": "saved_models\\community_ytfrdfiw",
+    "Improved v4": "models\\decoder_v4_attack_adapted"
   },
   "bootstrap": {
     "method": "cover-clustered percentile",
@@ -372,5 +372,12 @@
         "bootstrap_repetitions": 5000
       }
     }
+  },
+  "watermark_visibility": {
+    "reference": "cover preprocessed to 400x400 RGB",
+    "candidate": "clean fixed-encoder watermarked PNG",
+    "count": 60,
+    "mean_psnr_db": 27.829249572614916,
+    "mean_ssim": 0.8943268509984962
   }
 }

@@ -90,9 +90,9 @@ def main():
     write_json(output / 'benchmark.json', {
         'version': 1,
         'seed': args.seed,
-        'source_manifest': str((ROOT / args.manifest).resolve()),
+        'source_manifest': str(Path(args.manifest)),
         'source_manifest_sha256': sha256_file(ROOT / args.manifest),
-        'embedding_model': str((ROOT / args.model).resolve()),
+        'embedding_model': str(Path(args.model)),
         'embedding_strength': 1.0,
         'covers': len(selected),
         'messages_per_cover': args.messages_per_cover,

@@ -68,10 +68,12 @@ def main():
     parser.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
     parser.add_argument('--model', default='stable-diffusion-v1-5/stable-diffusion-v1-5')
     parser.add_argument('--revision', default=None)
+    parser.add_argument('--seed', type=int, default=1024)
     args = parser.parse_args()
 
     import torch
 
+    torch.manual_seed(args.seed)
     device = ('cuda' if torch.cuda.is_available() else 'cpu') if args.device == 'auto' else args.device
     if device == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA was requested but is unavailable.')

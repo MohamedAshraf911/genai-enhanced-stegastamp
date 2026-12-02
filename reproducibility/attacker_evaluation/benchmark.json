@@ -1,9 +1,9 @@
 {
   "version": 1,
   "seed": 4162026,
-  "source_manifest": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\reproducibility\\decoder_v4\\training_split_v3.json",
+  "source_manifest": "reproducibility/decoder_v4/training_split_v3.json",
   "source_manifest_sha256": "81d11f72caec925313f9ae6e5a0f710cd7b6e4f1bcd874c70968f2d48bf33fcc",
-  "embedding_model": "C:\\CollectiveRepos\\genai-enhanced-stegastamp\\saved_models\\community_ytfrdfiw",
+  "embedding_model": "saved_models/community_ytfrdfiw",
   "embedding_strength": 1.0,
   "covers": 20,
   "messages_per_cover": 3,
